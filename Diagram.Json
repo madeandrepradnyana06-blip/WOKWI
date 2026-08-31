@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "MY DUMMY PROJECT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "arduino", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht22",
+      "top": -182.1,
+      "left": 330.6,
+      "attrs": { "humidity": "45", "temperature": "27" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "redLED",
+      "top": 102,
+      "left": 301.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellowLED",
+      "top": 160,
+      "left": 300,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "greenLED",
+      "top": 217.2,
+      "left": 301.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistorRed",
+      "top": 100.8,
+      "left": 402.65,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistorYellow",
+      "top": 158.4,
+      "left": 431.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistorGreen",
+      "top": 225.6,
+      "left": 460.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "dht22:VCC", "arduino:5V", "red", [ "v9.6", "h-185.6" ] ],
+    [ "dht22:GND", "arduino:GND.1", "black", [ "v38.4", "h-258.9" ] ],
+    [ "dht22:SDA", "arduino:2", "green", [ "v28.8", "h-118.6" ] ],
+    [ "arduino:10", "resistorRed:1", "red", [] ],
+    [ "resistorRed:2", "redLED:A", "red", [] ],
+    [ "redLED:C", "arduino:GND.2", "black", [] ],
+    [ "arduino:9", "resistorYellow:1", "yellow", [ "v19.8", "h297.8" ] ],
+    [ "resistorYellow:2", "yellowLED:A", "yellow", [] ],
+    [ "yellowLED:C", "arduino:GND.2", "black", [] ],
+    [ "arduino:8", "resistorGreen:1", "green", [ "v-18.6", "h336.1" ] ],
+    [ "resistorGreen:2", "greenLED:A", "green", [ "v62.35", "h-133.8" ] ],
+    [ "greenLED:C", "arduino:GND.2", "black", [ "v64.4", "h-161.4", "v-134.9" ] ]
+  ],
+  "dependencies": {}
+}
